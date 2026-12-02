@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableGrab Pro — Web Table, CSV, TSV &amp; JSON Converter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="badge" aria-hidden="true">⊞</span>
+        <div>
+          <h1>TableGrab Pro <span class="tag">Web Edition</span></h1>
+          <p class="subtitle">Chuyển đổi HTML Table / CSV / TSV / JSON sang Excel (UTF-8) &amp; Markdown ngay trên trình duyệt</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="../demo.html" class="btn btn-secondary btn-sm">Mở trang bảng mẫu</a>
+        <a href="../STORE_LISTING_AND_PRICING.md" class="btn btn-secondary btn-sm">Cài Extension Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <div>
+          <h2>1. Dữ liệu đầu vào</h2>
+          <p class="muted">Dán mã HTML (&lt;table&gt;), dữ liệu copy từ Excel/Web (TSV), CSV hoặc JSON — toàn bộ xử lý offline trên máy bạn.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="load-sample-btn" class="btn btn-primary btn-sm">Tải dữ liệu mẫu tiếng Việt</button>
+          <label class="btn btn-secondary btn-sm file-label">
+            Chọn file (.csv, .json, .html)
+            <input type="file" id="file-input" accept=".csv,.tsv,.txt,.json,.html,.htm" hidden>
+          </label>
+          <button type="button" id="clear-btn" class="btn btn-secondary btn-sm">Xóa</button>
+        </div>
+      </div>
+
+      <div class="input-controls">
+        <div class="control-inline">
+          <label for="format-select">Định dạng nhận diện:</label>
+          <select id="format-select">
+            <option value="auto">Tự động nhận diện (Auto-detect)</option>
+            <option value="html">HTML (&lt;table&gt;)</option>
+            <option value="tsv">TSV (Copy từ Excel / Web)</option>
+            <option value="csv">CSV (Dấu phẩy / Chấm phẩy)</option>
+            <option value="json">JSON (Array of Objects)</option>
+          </select>
+        </div>
+        <div class="control-inline hidden" id="html-table-picker-wrap">
+          <label for="html-table-select">Chọn bảng HTML:</label>
+          <select id="html-table-select"></select>
+        </div>
+      </div>
+
+      <textarea
+        id="raw-input"
+        rows="9"
+        placeholder="Dán dữ liệu bảng (HTML <table>, CSV, TSV copy từ Excel/Google Sheets, hoặc JSON) vào đây, hoặc bấm 'Tải dữ liệu mẫu tiếng Việt'..."
+      ></textarea>
+      <p id="parse-status" class="parse-status"></p>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <div>
+          <h2>2. Lọc cột, tìm kiếm &amp; xuất file</h2>
+          <p class="muted" id="table-stats">Chưa có dữ liệu bảng hợp lệ</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="export-csv-btn" class="btn btn-primary" disabled>Tải Excel CSV (UTF-8)</button>
+          <button type="button" id="export-json-btn" class="btn btn-secondary" disabled>Tải JSON</button>
+          <button type="button" id="copy-md-btn" class="btn btn-secondary" disabled>Copy Markdown</button>
+          <button type="button" id="copy-csv-btn" class="btn btn-secondary" disabled>Copy CSV</button>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="search-box">
+          <label for="search-input">Lọc theo từ khóa:</label>
+          <input type="search" id="search-input" placeholder="Tìm trong các cột đang chọn...">
+        </div>
+        <div class="col-box">
+          <div class="col-head">
+            <span>Chọn cột xuất:</span>
+            <div class="mini-links">
+              <button type="button" id="cols-all-btn" class="link-btn">Chọn hết</button>
+              <button type="button" id="cols-none-btn" class="link-btn">Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="columns-list" class="columns-list"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="preview-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <p id="toast" class="toast hidden" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

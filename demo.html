@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableGrab Pro — Trang bảng mẫu để test Chrome Extension</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+    .banner {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #151f32;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+      color: #93c5fd;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid #293548;
+      border-right: 1px solid #293548;
+      text-align: left;
+    }
+    th {
+      background: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner">
+      <h1>Trang Bảng Mẫu — Test TableGrab Pro Chrome Extension</h1>
+      <p>
+        Mở Chrome → <code>chrome://extensions</code> → Bật <strong>Developer mode</strong> → Chọn
+        <strong>Load unpacked</strong> trỏ vào thư mục <code>extension/</code>. Sau đó mở trang này bằng Chrome và bấm biểu tượng
+        <strong>TableGrab Pro</strong> trên thanh công cụ để trích xuất 3 bảng bên dưới.
+      </p>
+    </div>
+
+    <table>
+      <caption>Bảng 1: Báo cáo Doanh số TMĐT Việt Nam (Test UTF-8 Tiếng Việt)</caption>
+      <thead>
+        <tr>
+          <th>Mã đơn</th>
+          <th>Tên sản phẩm</th>
+          <th>Danh mục</th>
+          <th>Số lượng</th>
+          <th>Doanh thu (VNĐ)</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ORD-101</td><td>Bàn phím cơ không dây K8</td><td>Phụ kiện</td><td>2</td><td>1,890,000</td><td>Đã giao</td></tr>
+        <tr><td>ORD-102</td><td>Chuột Silent M330</td><td>Thiết bị VP</td><td>5</td><td>1,750,000</td><td>Đã giao</td></tr>
+        <tr><td>ORD-103</td><td>Màn hình 27" IPS 2K</td><td>Màn hình</td><td>1</td><td>4,950,000</td><td>Đang giao</td></tr>
+        <tr><td>ORD-104</td><td>Tai nghe chống ồn ANC</td><td>Âm thanh</td><td>3</td><td>3,600,000</td><td>Hoàn tất</td></tr>
+        <tr><td>ORD-105</td><td>Đế tản nhiệt nhôm</td><td>Phụ kiện</td><td>4</td><td>1,120,000</td><td>Chờ lấy hàng</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Bảng 2: Bảng theo dõi Bounty &amp; Freelance Rate</caption>
+      <thead>
+        <tr>
+          <th>Kênh thu nhập</th>
+          <th>Loại công việc</th>
+          <th>Đơn vị trả</th>
+          <th>Mức thưởng tham khảo</th>
+          <th>Hình thức nhận tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Devpost Hackathons</td><td>AI / Game / Web App</td><td>USD</td><td>$3,000 – $120,000</td><td>Bank / Devpost Payout</td></tr>
+        <tr><td>GitHub + Algora</td><td>Open-source Issue PR</td><td>USD</td><td>$50 – $1,000</td><td>Stripe Connect</td></tr>
+        <tr><td>Superteam Earn</td><td>Solana / Web3 / Content</td><td>USDC / SOL</td><td>$100 – $2,500</td><td>Ví Solana (Phantom)</td></tr>
+        <tr><td>Freelance VN / Upwork</td><td>Landing Page &amp; Script</td><td>VNĐ / USD</td><td>500k – 4tr VNĐ</td><td>Chuyển khoản / Escrow</td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Bảng 3: Tồn kho sản phẩm (Test ký tự đặc biệt: dấu phẩy, ngoặc kép, ký tự |)</caption>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Mô tả chi tiết</th>
+          <th>Giá</th>
+          <th>Giá</th>
+          <th>Ghi chú Markdown</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SKU-01</td><td>Cáp USB-C, bọc dù 2m</td><td>150,000đ</td><td>$6.00</td><td>Hỗ trợ PD | 100W</td></tr>
+        <tr><td>SKU-02</td><td>Ổ cắm điện "Chống sét" 6 lỗ</td><td>320,000đ</td><td>$13.00</td><td>Bảo hành 24 tháng</td></tr>
+        <tr><td>SKU-03</td><td>Túi chống sốc 14 inch, chống nước</td><td>240,000đ</td><td>$10.00</td><td>Màu Xám | Đen</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

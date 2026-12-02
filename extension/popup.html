@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableGrab Pro</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="TableGrab Pro logo" class="logo">
+        <div>
+          <h1>TableGrab Pro</h1>
+          <p class="subtitle">Web Table → Excel CSV, JSON &amp; Markdown</p>
+        </div>
+      </div>
+      <button type="button" id="rescan-btn" class="btn-icon" title="Rescan active tab">↻</button>
+    </header>
+
+    <section id="status-banner" class="status-banner hidden" role="status"></section>
+
+    <section id="controls" class="controls hidden">
+      <div class="field">
+        <label for="table-select">Detected Table</label>
+        <select id="table-select"></select>
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <label for="search-input">Filter Rows</label>
+          <span id="row-counter" class="muted">0 rows</span>
+        </div>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search inside visible columns..."
+        >
+      </div>
+
+      <div class="field">
+        <div class="field-row">
+          <span class="field-title">Columns</span>
+          <div class="mini-actions">
+            <button type="button" id="cols-all-btn" class="link-btn">All</button>
+            <button type="button" id="cols-none-btn" class="link-btn">None</button>
+          </div>
+        </div>
+        <div id="columns-list" class="columns-list"></div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="field-row">
+          <span class="field-title">Live Preview (first 15 matching rows)</span>
+        </div>
+        <div class="table-scroll">
+          <table id="preview-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions-grid">
+        <button type="button" id="download-csv-btn" class="btn btn-primary">
+          Download Excel CSV (UTF-8)
+        </button>
+        <button type="button" id="download-json-btn" class="btn btn-secondary">
+          Download JSON
+        </button>
+        <button type="button" id="copy-md-btn" class="btn btn-secondary">
+          Copy Markdown
+        </button>
+        <button type="button" id="copy-csv-btn" class="btn btn-secondary">
+          Copy CSV
+        </button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
