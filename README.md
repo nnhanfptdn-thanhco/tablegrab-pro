@@ -1,5 +1,7 @@
 # TableGrab Pro
 
+**Live Demo:** **[nnhanfptdn-thanhco.github.io/tablegrab-pro](https://nnhanfptdn-thanhco.github.io/tablegrab-pro/)** ([Sample Tables Page](https://nnhanfptdn-thanhco.github.io/tablegrab-pro/demo.html))
+
 Chrome Manifest V3 extension and standalone browser web tool for extracting HTML `<table>` elements into clean, Excel-ready **UTF-8 CSV**, **duplicate-header-safe JSON**, and **GitHub-Flavored Markdown**.
 
 ## Features
